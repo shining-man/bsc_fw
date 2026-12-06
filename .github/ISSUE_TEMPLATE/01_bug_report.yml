@@ -1,0 +1,164 @@
+name: Bug Report
+description: Report a reproducible problem or unexpected behavior.
+title: '[Bug] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Please provide as much detail as possible. German and English are welcome. Issues are public;
+      remove credentials and private information before submitting.
+- type: input
+  id: software-version
+  attributes:
+    label: Software version
+    description: Enter the exact installed BSC firmware version, including any test version suffix.
+    placeholder: e.g. V0.7.16
+  validations:
+    required: true
+- type: dropdown
+  id: hardware
+  attributes:
+    label: Hardware
+    description: Select the hardware you are using.
+    options:
+    - BSC
+    - T-Connect
+    - ESP32-NodeMCU
+    - Other
+  validations:
+    required: true
+- type: input
+  id: hardware-details
+  attributes:
+    label: Hardware details
+    description: Exact board model and revision, especially if Other was selected.
+  validations:
+    required: false
+- type: textarea
+  id: power-supply
+  attributes:
+    label: Power supply
+    description: Describe exactly how the BSC board is powered and which power supply or DC/DC converter
+      is used. Include manufacturer/model, output voltage and rated current, the source of the supply,
+      connection to the board (e.g. USB, VIN, 5 V or dedicated input), and whether the supply is isolated,
+      if known.
+    placeholder: 'Power supply manufacturer/model:
+
+      Output voltage and rated current:
+
+      Supply source:
+
+      Connection to the board:
+
+      Galvanic isolation (if known):'
+  validations:
+    required: true
+- type: input
+  id: bms-model
+  attributes:
+    label: Connected BMS
+    description: Manufacturer, exact model and number of connected BMS. Enter N/A if none are connected.
+  validations:
+    required: true
+- type: textarea
+  id: bms-connection
+  attributes:
+    label: BMS connection
+    description: 'Describe the complete connection between the BMS and the BSC: interface (RS485, RS232,
+      UART, BLE, etc.), BSC port, wiring, interface converter, isolation, cable length and addressing,
+      as applicable. Enter N/A if no BMS is connected.'
+  validations:
+    required: true
+- type: input
+  id: inverter
+  attributes:
+    label: Inverter
+    description: Manufacturer, model and communication interface, if applicable.
+  validations:
+    required: false
+- type: dropdown
+  id: functional-area
+  attributes:
+    label: Affected functional area
+    description: Select all relevant areas.
+    options:
+    - BMS communication
+    - Inverter communication
+    - Charge control
+    - Discharge control
+    - Alarm functions
+    - Triggers
+    - Digital inputs / outputs
+    - WebUI
+    - WiFi / Network
+    - MQTT
+    - REST API
+    - Temperature sensors
+    - Firmware update
+    - Stability / Crash / Reboot
+    - Other / Unknown
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: bug-description
+  attributes:
+    label: Bug description
+    description: Describe exactly what happens and under which conditions.
+  validations:
+    required: true
+- type: textarea
+  id: expected-behavior
+  attributes:
+    label: Expected behavior
+    description: What should happen instead?
+  validations:
+    required: true
+- type: textarea
+  id: reproduction
+  attributes:
+    label: Steps to reproduce
+    description: Describe the steps and relevant settings. If the problem cannot be reproduced reliably,
+      explain what is known.
+  validations:
+    required: true
+- type: textarea
+  id: frequency
+  attributes:
+    label: Frequency of the problem
+    description: Describe how often the problem occurs and whether it depends on specific conditions,
+      operating states or elapsed time.
+    placeholder: e.g. Every few hours during charging; only after a restart.
+  validations:
+    required: true
+- type: input
+  id: last-working-version
+  attributes:
+    label: Last working software version
+    description: Enter the last version without the problem, if known.
+  validations:
+    required: false
+- type: textarea
+  id: logs
+  attributes:
+    label: Log output
+    description: Paste relevant log output, if available.
+    render: text
+  validations:
+    required: false
+- type: upload
+  id: attachments
+  attributes:
+    label: Attachments
+    description: Upload screenshots, relevant configuration exports or log files. Remove credentials before
+      uploading.
+  validations:
+    required: false
+- type: checkboxes
+  id: existing-issues
+  attributes:
+    label: Existing issues
+    options:
+    - label: I have searched existing issues and found no duplicate.
+      required: true
