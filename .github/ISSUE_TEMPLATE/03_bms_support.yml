@@ -1,0 +1,124 @@
+name: BMS Support Request
+description: Request support for a new BMS model or protocol.
+title: '[BMS] '
+labels:
+- bms-support
+body:
+- type: markdown
+  attributes:
+    value: Please provide as much detail as possible. German and English are welcome. Issues are public;
+      remove credentials and private information before submitting.
+- type: input
+  id: manufacturer
+  attributes:
+    label: BMS manufacturer
+    description: Enter the manufacturer of the BMS.
+  validations:
+    required: true
+- type: input
+  id: model
+  attributes:
+    label: BMS model
+    description: Enter the exact model designation.
+  validations:
+    required: true
+- type: input
+  id: hardware-version
+  attributes:
+    label: BMS hardware version
+    description: Enter the hardware revision, if known.
+  validations:
+    required: false
+- type: input
+  id: firmware-version
+  attributes:
+    label: BMS firmware version
+    description: Enter the BMS firmware version, if known.
+  validations:
+    required: false
+- type: input
+  id: product-link
+  attributes:
+    label: Product link
+    description: Link to the product or manufacturer website.
+  validations:
+    required: false
+- type: dropdown
+  id: interface
+  attributes:
+    label: Communication interface
+    description: Select all available relevant interfaces.
+    options:
+    - RS485
+    - RS232
+    - UART (TTL)
+    - CAN
+    - Bluetooth Classic
+    - Bluetooth Low Energy (BLE)
+    - Other
+    - Unknown
+    multiple: true
+  validations:
+    required: true
+- type: input
+  id: protocol
+  attributes:
+    label: Communication protocol
+    description: Protocol name and version, including any supported protocol emulation, if known.
+  validations:
+    required: false
+- type: input
+  id: baudrate
+  attributes:
+    label: Baud rate
+    description: Enter the communication speed, if known.
+  validations:
+    required: false
+- type: upload
+  id: protocol-files
+  attributes:
+    label: Protocol documentation
+    description: Upload protocol specifications, command descriptions or other relevant documentation.
+      Only upload documents you are authorized to share.
+  validations:
+    required: false
+- type: textarea
+  id: protocol-links
+  attributes:
+    label: Protocol documentation links
+    description: Provide links to available protocol specifications.
+  validations:
+    required: false
+- type: upload
+  id: communication-logs
+  attributes:
+    label: Communication captures
+    description: Upload raw communication captures, request/response examples or logs, if available.
+  validations:
+    required: false
+- type: textarea
+  id: description
+  attributes:
+    label: Description
+    description: Describe the BMS, its intended use with the BSC, available communication modes and any
+      other relevant information.
+  validations:
+    required: true
+- type: dropdown
+  id: testing
+  attributes:
+    label: Testing availability
+    description: Can you help test new firmware versions?
+    options:
+    - Yes, I have the BMS and can test new firmware versions.
+    - Yes, I can test and provide communication logs.
+    - No, I cannot test the implementation.
+  validations:
+    required: true
+- type: checkboxes
+  id: existing-issues
+  attributes:
+    label: Existing issues
+    options:
+    - label: I have searched existing issues and found no duplicate.
+      required: true
