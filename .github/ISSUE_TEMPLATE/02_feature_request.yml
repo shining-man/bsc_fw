@@ -1,0 +1,73 @@
+name: Feature Request
+description: Suggest a new feature or an improvement.
+title: '[Feature] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: Please provide as much detail as possible. German and English are welcome. Issues are public;
+      remove credentials and private information before submitting.
+- type: dropdown
+  id: functional-area
+  attributes:
+    label: Affected functional area
+    description: Select all relevant areas.
+    options:
+    - BMS communication
+    - Inverter communication
+    - Charge control
+    - Discharge control
+    - Alarm functions
+    - Triggers
+    - Digital inputs / outputs
+    - WebUI
+    - WiFi / Network
+    - MQTT
+    - REST API
+    - Other / Unknown
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: use-case
+  attributes:
+    label: Problem / use case
+    description: Describe the problem, limitation or practical use case behind your request.
+  validations:
+    required: true
+- type: textarea
+  id: feature-description
+  attributes:
+    label: Requested feature
+    description: Describe the desired functionality and expected behavior in detail.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives / workarounds
+    description: Describe existing alternatives or workarounds you have considered.
+  validations:
+    required: false
+- type: textarea
+  id: additional-info
+  attributes:
+    label: Additional information
+    description: Provide any further context or examples.
+  validations:
+    required: false
+- type: upload
+  id: attachments
+  attributes:
+    label: Attachments
+    description: Upload screenshots, sketches or examples if useful.
+  validations:
+    required: false
+- type: checkboxes
+  id: existing-issues
+  attributes:
+    label: Existing issues
+    options:
+    - label: I have searched existing issues and found no duplicate.
+      required: true
