@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: BSC Documentation
+    url: https://bsc-org.github.io/bsc/
+    about: Please check the documentation before opening an issue.
+
+  - name: BSC Discord Community - Questions and Support
+    url: https://discord.gg/WRUhegRPQn
+    about: Please use our Discord server for general questions, troubleshooting, installation and configuration support. German and English are welcome.
